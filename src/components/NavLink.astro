@@ -1,0 +1,35 @@
+---
+// Design system: NavLink. Active state is weight + underline, never colour.
+interface Props {
+  href: string;
+  active?: boolean;
+}
+const { href, active = false } = Astro.props;
+---
+
+<a href={href} class:list={["nav-link", { active }]} aria-current={active ? "page" : undefined}>
+  <slot />
+</a>
+
+<style>
+  .nav-link {
+    font: var(--type-small);
+    font-weight: var(--weight-regular);
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition:
+      color var(--transition-base),
+      border-color var(--transition-base);
+  }
+  .nav-link:hover {
+    color: var(--text-primary);
+    border-bottom-color: transparent;
+  }
+  .nav-link.active {
+    font-weight: var(--weight-medium);
+    color: var(--text-primary);
+    border-bottom-color: var(--text-primary);
+  }
+</style>

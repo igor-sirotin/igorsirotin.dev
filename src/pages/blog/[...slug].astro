@@ -1,0 +1,91 @@
+---
+// Post page. Minimal on purpose: the post layout has no Claude Design board yet.
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPosts, isoDate, readTime, type Post } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <a href="/blog" class="back">← Blog</a>
+  <article class="post">
+    <header>
+      <h1 class="post-title">{post.data.title}</h1>
+      <p class="meta">
+        <time datetime={post.data.date.toISOString()}>{isoDate(post.data.date)}</time>
+        <span>·</span>
+        <span>{readTime(post.body)}</span>
+      </p>
+    </header>
+    <hr />
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .back {
+    align-self: flex-start;
+    border-bottom: 0;
+    font: var(--type-mono);
+    color: var(--text-tertiary);
+  }
+  .back:hover {
+    color: var(--text-primary);
+  }
+  .post {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+    max-width: var(--measure);
+  }
+  .post-title {
+    font-family: var(--font-display);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .meta {
+    display: flex;
+    gap: var(--space-5);
+    margin-top: var(--space-6);
+    font: var(--type-mono);
+    color: var(--text-tertiary);
+  }
+  .prose :global(> * + *) {
+    margin-top: var(--space-5);
+  }
+  .prose :global(h2) {
+    margin-top: var(--space-8);
+  }
+  .prose :global(h3) {
+    margin-top: var(--space-7);
+  }
+  .prose :global(pre) {
+    padding: var(--space-6);
+    background: var(--surface-sunken);
+    border-radius: var(--radius-md);
+    font: var(--type-mono);
+    overflow-x: auto;
+  }
+  .prose :global(:not(pre) > code) {
+    padding: 0 var(--space-2);
+    background: var(--surface-sunken);
+    border-radius: var(--radius-sm);
+  }
+  .prose :global(blockquote) {
+    margin: var(--space-8) 0;
+    padding-left: var(--space-7);
+    border-left: 2px solid var(--text-primary);
+    color: var(--text-secondary);
+  }
+</style>
