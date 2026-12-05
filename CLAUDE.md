@@ -22,6 +22,7 @@ npm run preview   # serve dist/
 ```
 
 CI (`.github/workflows/ci.yml`) runs `npm run check` and `npm run build` on every PR and push to `main`. Both must pass.
+On push to `main` the same workflow deploys `dist/` to GitHub Pages (custom domain `igorsirotin.dev`). Merging to `main` publishes the site.
 The "No files found" / "collection is empty" warnings are expected while `blog` or `projects` has no entries.
 
 ## Layout
@@ -39,6 +40,7 @@ src/
   styles/tokens.css     # design tokens, copied verbatim from the design system
   styles/global.css     # base element styles + composite type tokens
 public/                 # favicon.svg, robots.txt
+infra/README.md         # hosting (GitHub Pages) and DNS records
 ```
 
 ## Design source
@@ -90,5 +92,6 @@ Voice: first person, concrete, short, no marketing verbs, no exclamation marks, 
 
 - All changes go through PRs against `main`; CI must be green.
 - This repo is public: never commit secrets, tokens, `.env` files, private hostnames or IPs.
-- Hosting/deploy is not set up yet (Cloudflare Pages vs. a VPS is undecided). Keep the build static and host-agnostic; don't add adapters or deploy workflows without an explicit decision.
-- DNS, server configs and deploy workflows will live in this repo as code once decided. Changes to live infrastructure, DNS or email need Igor's explicit approval.
+- Hosting: GitHub Pages, deployed from `main` by CI. Keep the build static: no SSR adapters, no server-only features.
+- Merging to `main` is publishing. Treat it that way for drafts and unfinished pages.
+- DNS lives on Cloudflare; the records the site needs are in `infra/README.md`. Changes to live infrastructure, DNS, Pages settings or email need Igor's explicit approval.
