@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionLabel from "../../components/SectionLabel.astro";
+import ProjectRow from "../../components/ProjectRow.astro";
+import EmptyState from "../../components/EmptyState.astro";
+import { getPosts, isoDate, readTime } from "../../lib/posts";
+
+const posts = await getPosts();
+---
+
+<BaseLayout title="Blog" description="Posts by Igor Sirotin.">
+  <h1 class="page-title">Blog</h1>
+  <section class="group">
+    <SectionLabel as="h2">Posts</SectionLabel>
+    <div>
+      {
+        posts.length === 0 ? (
+          <EmptyState>Nothing published yet.</EmptyState>
+        ) : (
+          posts.map((p) => (
+            <ProjectRow
+              title={p.data.title}
+              description={p.data.description}
+              meta={[readTime(p.body)]}
+              year={isoDate(p.data.date)}
+              href={`/blog/${p.id}/`}
+            />
+          ))
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+</style>

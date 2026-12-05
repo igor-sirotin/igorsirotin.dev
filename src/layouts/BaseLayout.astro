@@ -1,0 +1,147 @@
+---
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "../styles/tokens.css";
+import "../styles/global.css";
+
+import NavLink from "../components/NavLink.astro";
+import { NAV, SITE } from "../site";
+
+interface Props {
+  /** Page title; omitted on the home page. */
+  title?: string;
+  description?: string;
+  /** Top padding of <main>: the home board uses a taller hero spacing than index pages. */
+  variant?: "home" | "index";
+}
+
+const { title, description = SITE.description, variant = "index" } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : SITE.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} · Blog`} href="/rss.xml" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <div class="bar">
+          <a href="/" class="wordmark">{SITE.name}</a>
+          <nav aria-label="Main" class="nav">
+            {NAV.map((item) => <NavLink href={item.href} active={isActive(item.href)}>{item.label}</NavLink>)}
+          </nav>
+        </div>
+      </header>
+      <main class:list={["content", variant]}>
+        <slot />
+      </main>
+      <footer class="site-footer">
+        <div class="bar">
+          <span>© {year} {SITE.name}</span>
+          <span>{SITE.footerNote}</span>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  .page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+  }
+  .site-header {
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .site-header .bar {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 0 var(--page-gutter);
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+  }
+  .wordmark {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: var(--tracking-display);
+    color: var(--text-primary);
+    text-decoration: none;
+    border-bottom: 0;
+  }
+  .nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .content {
+    flex: 1;
+    width: 100%;
+    max-width: var(--page-max);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .content.home {
+    padding: var(--space-12) var(--page-gutter) var(--space-11);
+    gap: 28px;
+  }
+  .content.index {
+    padding: var(--space-11) var(--page-gutter) var(--space-10);
+    gap: var(--space-8);
+  }
+  @media (max-width: 560px) {
+    .content.home {
+      padding-top: var(--space-10);
+    }
+    .content.index {
+      padding-top: var(--space-10);
+    }
+  }
+  .site-footer {
+    border-top: 1px solid var(--border);
+  }
+  .site-footer .bar {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: var(--space-7);
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-5);
+    flex-wrap: wrap;
+    font: var(--type-mono);
+    color: var(--text-tertiary);
+  }
+</style>

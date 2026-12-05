@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { LINKS, SITE } from "../site";
+
+const links = LINKS.filter((l): l is { label: string; href: string } => l.href !== null);
+---
+
+<BaseLayout variant="home">
+  <h1 class="visually-hidden">{SITE.name}</h1>
+  <p class="tagline">{SITE.tagline}</p>
+  <nav aria-label="Elsewhere" class="elsewhere">
+    {
+      links.map((l) => (
+        <a href={l.href} {...(l.href.startsWith("http") ? { rel: "me noopener", target: "_blank" } : { rel: "me" })}>
+          {l.label} ↗
+        </a>
+      ))
+    }
+  </nav>
+</BaseLayout>
+
+<style>
+  .tagline {
+    margin: 0;
+    max-width: 560px;
+    font-family: var(--font-sans);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-lg);
+    line-height: var(--leading-normal);
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+  .elsewhere {
+    display: flex;
+    gap: var(--space-7);
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+  .elsewhere a {
+    text-decoration: none;
+    border-bottom: 0;
+    color: var(--text-secondary);
+  }
+  .elsewhere a:hover {
+    color: var(--text-primary);
+  }
+</style>
