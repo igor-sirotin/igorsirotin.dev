@@ -9,6 +9,8 @@ export const SITE = {
   description:
     "Igor Sirotin: C++/Go developer turned product lead, now shipping decentralised messaging at Logos.",
   footerNote: "No newsletter, no cookie banner.",
+  // Public contact for extensions and apps (Chrome Web Store contact email, privacy policies).
+  supportEmail: "support@igorsirotin.dev",
 } as const;
 
 export type ExternalLink = { label: string; href: string | null };

@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionLabel from "../components/SectionLabel.astro";
+import { getExtensions } from "../lib/extensions";
+import { SITE } from "../site";
+
+const extensions = await getExtensions();
+---
+
+<BaseLayout title="Support" description="How to report a problem with one of my extensions or apps.">
+  <h1 class="page-title">Support</h1>
+  <div class="prose body">
+    <p>
+      For a bug or a feature request, open an issue in the project's GitHub repository. For anything
+      else, or anything you would rather not post in public, email{" "}
+      <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.
+    </p>
+  </div>
+  {
+    extensions.length > 0 && (
+      <section class="block">
+        <SectionLabel as="h2">Browser extensions</SectionLabel>
+        <ul class="links">
+          {extensions.map((e) => (
+            <li>
+              <a href={`/extensions/${e.id}/`}>{e.data.title}</a>
+              <span class="sep">·</span>
+              <a href={`${e.data.repo}/issues`}>issues</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .page-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .body {
+    max-width: var(--measure);
+  }
+  .block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sep {
+    margin: 0 var(--space-3);
+    color: var(--text-tertiary);
+  }
+</style>

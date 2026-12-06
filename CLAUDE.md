@@ -6,7 +6,7 @@ The site is meant to be largely AI-managed: keep everything as code in this repo
 ## Stack
 
 - Astro 7, `output: "static"`. `npm run build` writes plain HTML/CSS to `dist/`. No client JS on any page today; keep it that way unless a feature genuinely needs it.
-- Content collections (`src/content.config.ts`): `blog` (MD/MDX) and `projects` (MD frontmatter).
+- Content collections (`src/content.config.ts`): `blog` (MD/MDX), `projects` (MD frontmatter) and `extensions` (MD; body is the privacy policy).
 - `@astrojs/mdx`, `@astrojs/rss` (`/rss.xml`), `@astrojs/sitemap` (`/sitemap-index.xml`).
 - Fonts are self-hosted via `@fontsource` (Instrument Serif, Geist, Geist Mono). Do not add Google Fonts or other third-party requests.
 - Node >= 22.23 (see `.nvmrc`, `engines`).
@@ -33,14 +33,16 @@ src/
   content.config.ts     # collection schemas
   content/blog/         # posts: <slug>.md|mdx  -> /blog/<slug>/
   content/projects/     # projects: <slug>.md   -> listed on /projects
+  content/extensions/   # browser extensions: <slug>.md -> /extensions/<slug>/ and /extensions/<slug>/privacy/
   layouts/BaseLayout.astro   # <head>, header, footer
   components/           # NavLink, SectionLabel, ProjectRow, EmptyState (ports of design-system components)
   lib/posts.ts          # getPosts(), isoDate(), readTime()
-  pages/                # /, /projects, /blog, /blog/[...slug], /rss.xml, 404
+  pages/                # /, /projects, /blog, /blog/[...slug], /extensions, /support, /rss.xml, 404
   styles/tokens.css     # design tokens, copied verbatim from the design system
   styles/global.css     # base element styles + composite type tokens
 public/                 # favicon.svg, robots.txt
 infra/README.md         # hosting (GitHub Pages) and DNS records
+infra/chrome-web-store/ # CWS publishing: keyless GCP/WIF setup, release process
 ```
 
 ## Design source
@@ -85,6 +87,8 @@ meta: [Library]           # optional, max 3
 order: 0                  # optional, lower first within the page
 ---
 ```
+
+Extension frontmatter (`src/content/extensions/<slug>.md`): `title`, `description`, `repo`, `features[]`, `permissions[{name, reason}]` (every manifest permission and host), `privacyUpdated`, optional `chromeId` (set only once the store item is live; the store link renders only then). The `/extensions/<slug>/privacy/` URL is registered with the Chrome Web Store: don't move it, and bump `privacyUpdated` whenever the policy text changes. See `infra/chrome-web-store/README.md`.
 
 Voice: first person, concrete, short, no marketing verbs, no exclamation marks, no emoji.
 

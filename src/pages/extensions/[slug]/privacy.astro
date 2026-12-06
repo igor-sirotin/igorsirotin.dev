@@ -1,0 +1,72 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { isoDate } from "../../../lib/posts";
+import { getExtensions, type Extension } from "../../../lib/extensions";
+import { SITE } from "../../../site";
+
+export async function getStaticPaths() {
+  const extensions = await getExtensions();
+  return extensions.map((ext) => ({ params: { slug: ext.id }, props: { ext } }));
+}
+
+const { ext } = Astro.props as { ext: Extension };
+const { Content } = await render(ext);
+const title = `${ext.data.title}: privacy policy`;
+---
+
+<BaseLayout title={title} description={`How ${ext.data.title} handles your data.`}>
+  <a href={`/extensions/${ext.id}/`} class="back">← {ext.data.title}</a>
+  <article class="policy">
+    <header>
+      <h1 class="title">Privacy policy</h1>
+      <p class="meta">
+        <span>{ext.data.title}</span>
+        <span>·</span>
+        <span>Updated <time datetime={ext.data.privacyUpdated.toISOString()}>{isoDate(ext.data.privacyUpdated)}</time></span>
+      </p>
+    </header>
+    <hr />
+    <div class="prose">
+      <Content />
+      <h2>Changes and contact</h2>
+      <p>
+        Changes to this policy are published on this page and in the extension's{" "}
+        <a href={`${ext.data.repo}/commits`}>source history</a>. Questions go to{" "}
+        <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .back {
+    align-self: flex-start;
+    border-bottom: 0;
+    font: var(--type-mono);
+    color: var(--text-tertiary);
+  }
+  .back:hover {
+    color: var(--text-primary);
+  }
+  .policy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+    max-width: var(--measure);
+  }
+  .title {
+    font-family: var(--font-display);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .meta {
+    display: flex;
+    gap: var(--space-5);
+    margin-top: var(--space-6);
+    font: var(--type-mono);
+    color: var(--text-tertiary);
+  }
+</style>

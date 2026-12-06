@@ -144,3 +144,32 @@ hr {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* Long-form text: blog posts, extension pages, privacy policies. */
+.prose > * + * {
+  margin-top: var(--space-5);
+}
+.prose h2 {
+  margin-top: var(--space-8);
+}
+.prose h3 {
+  margin-top: var(--space-7);
+}
+.prose pre {
+  padding: var(--space-6);
+  background: var(--surface-sunken);
+  border-radius: var(--radius-md);
+  font: var(--type-mono);
+  overflow-x: auto;
+}
+.prose :not(pre) > code {
+  padding: 0 var(--space-2);
+  background: var(--surface-sunken);
+  border-radius: var(--radius-sm);
+}
+.prose blockquote {
+  margin: var(--space-8) 0;
+  padding-left: var(--space-7);
+  border-left: 2px solid var(--text-primary);
+  color: var(--text-secondary);
+}
