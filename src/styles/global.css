@@ -1,0 +1,146 @@
+/* Base styles, adapted from the design system's components/bundle.css.
+   Differences from the original:
+   - Fonts are self-hosted via @fontsource (imported in BaseLayout), not the Google Fonts CDN.
+   - The --font-* stacks name the @fontsource variable families first. */
+
+:root {
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "Geist Variable", "Geist", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --type-display: var(--weight-regular) var(--text-3xl) / 1.02 var(--font-display);
+  --type-title: var(--weight-regular) var(--text-xl) / var(--leading-snug) var(--font-display);
+  --type-heading: var(--weight-medium) var(--text-md) / var(--leading-snug) var(--font-sans);
+  --type-body: var(--weight-regular) var(--text-base) / var(--leading-relaxed) var(--font-sans);
+  --type-small: var(--weight-regular) var(--text-sm) / var(--leading-normal) var(--font-sans);
+  --type-mono: var(--weight-regular) var(--text-xs) / var(--leading-normal) var(--font-mono);
+  --type-label: var(--weight-medium) var(--text-2xs) / 1 var(--font-mono);
+  --gap-inline: var(--space-5);
+  --gap-stack: var(--space-6);
+  --gap-section: var(--space-10);
+  --shadow-hairline: 0 0 0 1px var(--hairline);
+  --shadow-focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--focus-ring);
+  --dur-instant: 90ms;
+  --dur-fast: 140ms;
+  --dur-base: 200ms;
+  --dur-slow: 340ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: var(--dur-fast) var(--ease-out);
+  color-scheme: light dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 0ms;
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}
+
+/* Dark theme follows the OS; data-theme="light" on <html> opts out. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: var(--gray-950);
+    --bg-subtle: #101010;
+    --surface-card: #121212;
+    --surface-sunken: #161616;
+    --surface-inverse: var(--gray-50);
+    --text-primary: var(--gray-50);
+    --text-secondary: var(--gray-400);
+    --text-tertiary: #808080;
+    --text-inverse: var(--gray-950);
+    --text-inverse-secondary: var(--gray-600);
+    --text-link: var(--gray-50);
+    --border: #242424;
+    --border-strong: #333333;
+    --border-inverse: var(--gray-300);
+    --accent: var(--gray-50);
+    --accent-fg: var(--gray-950);
+    --accent-hover: var(--gray-200);
+    --surface-inverse-hover: var(--gray-200);
+    --focus-ring: var(--gray-50);
+    --status-live: #5fae8c;
+    --hairline: rgba(255, 255, 255, 0.1);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font: var(--type-body);
+  letter-spacing: var(--tracking-normal);
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  letter-spacing: var(--tracking-tight);
+  font-weight: var(--weight-medium);
+}
+h1 {
+  font: var(--type-display);
+  letter-spacing: -0.015em;
+}
+h2 {
+  font: var(--type-title);
+}
+h3 {
+  font: var(--type-heading);
+}
+p {
+  margin: 0;
+}
+a {
+  color: var(--text-link);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-strong);
+  transition:
+    border-color var(--transition-base),
+    color var(--transition-base);
+}
+a:hover {
+  border-bottom-color: var(--text-primary);
+}
+code,
+kbd,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+::selection {
+  background: var(--text-primary);
+  color: var(--bg);
+}
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-radius: var(--radius-sm);
+}
+hr {
+  border: 0;
+  border-top: var(--hairline-width) solid var(--border);
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

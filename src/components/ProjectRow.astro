@@ -1,0 +1,83 @@
+---
+// Design system: ProjectRow. A project or post entry: title, one-line description, meta, year/date.
+interface Props {
+  title: string;
+  href: string;
+  description?: string;
+  meta?: string[];
+  year?: string;
+  external?: boolean;
+}
+const { title, href, description, meta = [], year, external = false } = Astro.props;
+---
+
+<a
+  class="row"
+  href={href}
+  {...external ? { target: "_blank", rel: "noopener" } : {}}
+>
+  <div class="main">
+    <span class="title">{title}</span>
+    {description && <span class="description">{description}</span>}
+    {
+      meta.length > 0 && (
+        <span class="meta">
+          {meta.map((m) => (
+            <span>{m}</span>
+          ))}
+        </span>
+      )
+    }
+  </div>
+  {year && <span class="year">{year}</span>}
+</a>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-4) var(--space-6);
+    align-items: baseline;
+    padding: var(--space-6) var(--space-2);
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: background var(--transition-base);
+  }
+  .row:hover {
+    background: var(--bg-subtle);
+    border-bottom-color: var(--border);
+  }
+  .main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+  .title {
+    align-self: flex-start;
+    font: var(--type-heading);
+    letter-spacing: var(--tracking-tight);
+    border-bottom: 1px solid transparent;
+  }
+  .row:hover .title {
+    border-bottom-color: var(--text-primary);
+  }
+  .description {
+    color: var(--text-secondary);
+    font: var(--type-small);
+    max-width: var(--measure);
+  }
+  .meta {
+    display: flex;
+    gap: var(--space-5);
+    margin-top: var(--space-2);
+    color: var(--text-tertiary);
+    font: var(--type-mono);
+  }
+  .year {
+    color: var(--text-tertiary);
+    font: var(--type-mono);
+  }
+</style>

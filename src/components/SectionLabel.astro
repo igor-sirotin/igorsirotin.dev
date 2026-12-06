@@ -1,0 +1,33 @@
+---
+// Design system: SectionLabel. Uppercase mono section marker with optional count and rule.
+interface Props {
+  count?: number;
+  rule?: boolean;
+  as?: "div" | "h2";
+}
+const { count, rule = true, as: Tag = "div" } = Astro.props;
+---
+
+<Tag class="section-label">
+  <span><slot /></span>
+  {count != null && <span>{count}</span>}
+  {rule && <span class="rule" aria-hidden="true" />}
+</Tag>
+
+<style>
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    margin: 0;
+    color: var(--text-tertiary);
+    font: var(--type-label);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+  }
+  .rule {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+</style>

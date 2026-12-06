@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Not found">
+  <h1 class="page-title">Not found</h1>
+  <p class="text">This page does not exist, or no longer does. <a href="/">Back home</a>.</p>
+</BaseLayout>
+
+<style>
+  .page-title {
+    font-family: var(--font-display);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+  }
+  .text {
+    color: var(--text-secondary);
+  }
+</style>
