@@ -16,7 +16,7 @@ export type ExternalLink = { label: string; href: string | null };
 // "Elsewhere" links on the main page. Entries with href: null are not rendered.
 export const LINKS: ExternalLink[] = [
   { label: "GitHub", href: "https://github.com/igor-sirotin" },
-  { label: "LinkedIn", href: null }, // TODO: profile URL
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/sirotin/" },
   { label: "X", href: null }, // TODO: profile URL
   { label: "Email", href: "mailto:me@igorsirotin.dev" },
 ];
