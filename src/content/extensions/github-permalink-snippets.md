@@ -3,6 +3,7 @@ title: GitHub Permalink Snippets
 description: Renders GitHub permalinks in the VS Code Markdown preview as code snippets, the way GitHub shows them in comments.
 repo: https://github.com/igor-sirotin/github-permalink-snippets
 platform: vscode
+marketplaceId: igor-sirotin.github-permalink-snippets
 features:
   - Expands a bare GitHub permalink to a single line, a line range or a whole file into a snippet card with line numbers.
   - Expands only links pinned to a commit SHA, so a snippet never changes under you. Branch and tag links stay plain links.

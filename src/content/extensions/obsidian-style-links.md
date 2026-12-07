@@ -3,6 +3,7 @@ title: Obsidian Style Links
 description: Follows Obsidian-style links in Markdown with Cmd/Ctrl+click, resolved the way Obsidian resolves them.
 repo: https://github.com/igor-sirotin/vscode-obsidian-links
 platform: vscode
+marketplaceId: igor-sirotin.obsidian-style-links
 features:
   - Opens [[wikilinks]], embeds and short [text](note) links whose target lives in another folder of the vault.
   - Uses Obsidian's resolution order. Relative to the note, then the vault root, then the shortest unique path. The closest match wins.
