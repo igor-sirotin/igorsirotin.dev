@@ -94,6 +94,7 @@ Voice: first person, concrete, short, no marketing verbs, no exclamation marks, 
 ## Workflow
 
 - All changes go through PRs against `main`; CI must be green.
+- Every PR that changes how a page looks (layout, styles, components, page copy, new or moved pages) must show screenshots of each affected page in its description, light and dark. Take them from the built site: `npm run build && npm run preview`, then `node scripts/screenshots.cjs <dir> /path/ ...` (900px wide, 2x, full page). Host the images on the `pr-screenshots` branch (an orphan branch, never merged) under `pr-<number>/`, and embed them with `https://raw.githubusercontent.com/igor-sirotin/igorsirotin.dev/pr-screenshots/pr-<number>/<file>.png`, light and dark side by side in a table. Retake them when a later push changes the pages.
 - This repo is public: never commit secrets, tokens, `.env` files, private hostnames or IPs.
 - Hosting: GitHub Pages, deployed from `main` by CI. Keep the build static: no SSR adapters, no server-only features.
 - Merging to `main` is publishing. Treat it that way for drafts and unfinished pages.
