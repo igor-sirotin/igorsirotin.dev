@@ -4,17 +4,34 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionLabel from "../components/SectionLabel.astro";
 import ProjectRow from "../components/ProjectRow.astro";
 import EmptyState from "../components/EmptyState.astro";
+import { getExtensions } from "../lib/extensions";
 
 const projects = (await getCollection("projects")).sort(
   (a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
 );
 
+type Row = { title: string; description: string; meta: string[]; year?: string; url: string };
+
 // Group by `group`, keeping first-seen order.
-const groups = new Map<string, typeof projects>();
+const groups = new Map<string, Row[]>();
 for (const p of projects) {
   const list = groups.get(p.data.group) ?? [];
-  list.push(p);
+  list.push(p.data);
   groups.set(p.data.group, list);
+}
+
+// Browser extensions come from their own collection and link to /projects/<slug>/.
+const extensions = await getExtensions();
+if (extensions.length > 0) {
+  groups.set(
+    "Browser extensions",
+    extensions.map((e) => ({
+      title: e.data.title,
+      description: e.data.description,
+      meta: [e.data.chromeId ? "Chrome Web Store" : "Chrome"],
+      url: `/projects/${e.id}/`,
+    })),
+  );
 }
 ---
 
@@ -37,12 +54,12 @@ for (const p of projects) {
           <div>
             {items.map((p) => (
               <ProjectRow
-                title={p.data.title}
-                description={p.data.description}
-                meta={p.data.meta}
-                year={p.data.year}
-                href={p.data.url}
-                external={p.data.url.startsWith("http")}
+                title={p.title}
+                description={p.description}
+                meta={p.meta}
+                year={p.year}
+                href={p.url}
+                external={p.url.startsWith("http")}
               />
             ))}
           </div>

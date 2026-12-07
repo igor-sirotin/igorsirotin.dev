@@ -23,7 +23,7 @@ const extensions = await getExtensions();
         <ul class="links">
           {extensions.map((e) => (
             <li>
-              <a href={`/extensions/${e.id}/`}>{e.data.title}</a>
+              <a href={`/projects/${e.id}/`}>{e.data.title}</a>
               <span class="sep">·</span>
               <a href={`${e.data.repo}/issues`}>issues</a>
             </li>

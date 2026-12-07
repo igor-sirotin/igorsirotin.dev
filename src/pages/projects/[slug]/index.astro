@@ -14,7 +14,7 @@ const { title, description, repo, chromeId, features, permissions } = ext.data;
 ---
 
 <BaseLayout title={title} description={description}>
-  <a href="/extensions/" class="back">← Extensions</a>
+  <a href="/projects" class="back">← Projects</a>
   <article class="ext">
     <header>
       <h1 class="title">{title}</h1>
@@ -65,7 +65,7 @@ const { title, description, repo, chromeId, features, permissions } = ext.data;
     <section class="block">
       <SectionLabel as="h2">More</SectionLabel>
       <ul class="links">
-        <li><a href={`/extensions/${ext.id}/privacy/`}>Privacy policy</a></li>
+        <li><a href={`/projects/${ext.id}/privacy/`}>Privacy policy</a></li>
         <li><a href={`${repo}/releases`}>Releases and changes</a></li>
         <li><a href={`${repo}/issues`}>Report a problem</a></li>
         <li><a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></li>

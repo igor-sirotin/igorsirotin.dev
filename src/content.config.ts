@@ -24,7 +24,7 @@ const projects = defineCollection({
     description: z.string(),
     // Section the project is listed under on /projects, e.g. "Messaging".
     group: z.string(),
-    // External URL, or a site path such as /extensions/<slug>/.
+    // External URL, or a site path such as /projects/<slug>/.
     url: z.union([z.url(), z.string().startsWith("/")]),
     year: z.string().optional(),
     meta: z.array(z.string()).max(3).default([]),
@@ -32,8 +32,8 @@ const projects = defineCollection({
   }),
 });
 
-// Browser extensions: src/content/extensions/<slug>.md -> /extensions/<slug>/.
-// The Markdown body is the extension's privacy policy (/extensions/<slug>/privacy/),
+// Browser extensions: src/content/extensions/<slug>.md -> /projects/<slug>/.
+// The Markdown body is the extension's privacy policy (/projects/<slug>/privacy/),
 // which is the URL given to the Chrome Web Store.
 const extensions = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/extensions" }),
