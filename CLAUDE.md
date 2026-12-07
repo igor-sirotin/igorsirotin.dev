@@ -6,7 +6,7 @@ The site is meant to be largely AI-managed: keep everything as code in this repo
 ## Stack
 
 - Astro 7, `output: "static"`. `npm run build` writes plain HTML/CSS to `dist/`. No client JS on any page today; keep it that way unless a feature genuinely needs it.
-- Content collections (`src/content.config.ts`): `blog` (MD/MDX) and `projects` (MD frontmatter).
+- Content collections (`src/content.config.ts`): `blog` (MD/MDX), `projects` (MD frontmatter) and `extensions` (MD; body is the privacy policy).
 - `@astrojs/mdx`, `@astrojs/rss` (`/rss.xml`), `@astrojs/sitemap` (`/sitemap-index.xml`).
 - Fonts are self-hosted via `@fontsource` (Instrument Serif, Geist, Geist Mono). Do not add Google Fonts or other third-party requests.
 - Node >= 22.23 (see `.nvmrc`, `engines`).
@@ -33,10 +33,11 @@ src/
   content.config.ts     # collection schemas
   content/blog/         # posts: <slug>.md|mdx  -> /blog/<slug>/
   content/projects/     # projects: <slug>.md   -> listed on /projects
+  content/extensions/   # browser extensions: <slug>.md -> /projects/<slug>/ and /projects/<slug>/privacy/
   layouts/BaseLayout.astro   # <head>, header, footer
   components/           # NavLink, SectionLabel, ProjectRow, EmptyState (ports of design-system components)
   lib/posts.ts          # getPosts(), isoDate(), readTime()
-  pages/                # /, /projects, /blog, /blog/[...slug], /rss.xml, 404
+  pages/                # /, /projects, /blog, /blog/[...slug], /projects/[slug] (extension pages), /support, /rss.xml, 404
   styles/tokens.css     # design tokens, copied verbatim from the design system
   styles/global.css     # base element styles + composite type tokens
 public/                 # favicon.svg, robots.txt
@@ -86,11 +87,14 @@ order: 0                  # optional, lower first within the page
 ---
 ```
 
+Extension frontmatter (`src/content/extensions/<slug>.md`): `title`, `description`, `repo`, `features[]`, `permissions[{name, reason}]` (every manifest permission and host), `privacyUpdated`, optional `chromeId` (set only once the store item is live; the store link renders only then). Extensions are listed automatically on /projects in a "Browser extensions" group; no `projects` entry needed. The `/projects/<slug>/privacy/` URL is registered with the Chrome Web Store: don't move it, and bump `privacyUpdated` whenever the policy text changes.
+
 Voice: first person, concrete, short, no marketing verbs, no exclamation marks, no emoji.
 
 ## Workflow
 
 - All changes go through PRs against `main`; CI must be green.
+- Every PR that changes how a page looks (layout, styles, components, page copy, new or moved pages) must show screenshots of each affected page in its description, light and dark. Take them from the built site: `npm run build && npm run preview`, then `node scripts/screenshots.cjs <dir> /path/ ...` (900px wide, 2x, full page). Host the images on the `pr-screenshots` branch (an orphan branch, never merged) under `pr-<number>/`, and embed them with `https://raw.githubusercontent.com/igor-sirotin/igorsirotin.dev/pr-screenshots/pr-<number>/<file>.png`, light and dark side by side in a table. Retake them when a later push changes the pages.
 - This repo is public: never commit secrets, tokens, `.env` files, private hostnames or IPs.
 - Hosting: GitHub Pages, deployed from `main` by CI. Keep the build static: no SSR adapters, no server-only features.
 - Merging to `main` is publishing. Treat it that way for drafts and unfinished pages.
