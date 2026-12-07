@@ -32,9 +32,9 @@ const projects = defineCollection({
   }),
 });
 
-// Browser extensions: src/content/extensions/<slug>.md -> /projects/<slug>/.
-// The Markdown body is the extension's privacy policy (/projects/<slug>/privacy/),
-// which is the URL given to the Chrome Web Store.
+// Browser and VS Code extensions: src/content/extensions/<slug>.md -> /projects/<slug>/.
+// The Markdown body is the extension's privacy policy (/projects/<slug>/privacy/).
+// For Chrome extensions that URL is registered with the Chrome Web Store.
 const extensions = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/extensions" }),
   schema: z.object({
@@ -42,15 +42,24 @@ const extensions = defineCollection({
     // One sentence, ends with a period.
     description: z.string(),
     repo: z.url(),
-    // Chrome Web Store item ID. Leave unset until the item is published:
+    // Where it runs: decides the /projects group and the install links.
+    platform: z.enum(["chrome", "vscode"]).default("chrome"),
+    // Chrome Web Store item ID (platform: chrome). Leave unset until the item is published:
     // the store link only renders when it is present.
     chromeId: z
       .string()
       .regex(/^[a-p]{32}$/)
       .optional(),
+    // VS Code Marketplace item, `<publisher>.<name>` (platform: vscode). Leave unset
+    // until it is published: the Marketplace link only renders when it is present.
+    marketplaceId: z
+      .string()
+      .regex(/^[\w-]+\.[\w-]+$/)
+      .optional(),
     // What the extension does, one short sentence each.
     features: z.array(z.string()).default([]),
-    // Every permission and host the manifest asks for, with the reason.
+    // Chrome: every permission and host the manifest asks for, with the reason.
+    // VS Code: what it reads, writes or signs in to, with the reason.
     permissions: z.array(z.object({ name: z.string(), reason: z.string() })).default([]),
     // Date of the last change to the privacy policy text.
     privacyUpdated: z.coerce.date(),

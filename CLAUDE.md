@@ -6,7 +6,7 @@ The site is meant to be largely AI-managed: keep everything as code in this repo
 ## Stack
 
 - Astro 7, `output: "static"`. `npm run build` writes plain HTML/CSS to `dist/`. No client JS on any page today; keep it that way unless a feature genuinely needs it.
-- Content collections (`src/content.config.ts`): `blog` (MD/MDX), `projects` (MD frontmatter) and `extensions` (MD; body is the privacy policy).
+- Content collections (`src/content.config.ts`): `blog` (MD/MDX), `projects` (MD frontmatter) and `extensions` (MD; browser and VS Code extensions; body is the privacy policy).
 - `@astrojs/mdx`, `@astrojs/rss` (`/rss.xml`), `@astrojs/sitemap` (`/sitemap-index.xml`).
 - Fonts are self-hosted via `@fontsource` (Instrument Serif, Geist, Geist Mono). Do not add Google Fonts or other third-party requests.
 - Node >= 22.23 (see `.nvmrc`, `engines`).
@@ -33,7 +33,7 @@ src/
   content.config.ts     # collection schemas
   content/blog/         # posts: <slug>.md|mdx  -> /blog/<slug>/
   content/projects/     # projects: <slug>.md   -> listed on /projects
-  content/extensions/   # browser extensions: <slug>.md -> /projects/<slug>/ and /projects/<slug>/privacy/
+  content/extensions/   # browser + VS Code extensions: <slug>.md -> /projects/<slug>/ and /projects/<slug>/privacy/
   layouts/BaseLayout.astro   # <head>, header, footer
   components/           # NavLink, SectionLabel, ProjectRow, EmptyState (ports of design-system components)
   lib/posts.ts          # getPosts(), isoDate(), readTime()
@@ -87,7 +87,7 @@ order: 0                  # optional, lower first within the page
 ---
 ```
 
-Extension frontmatter (`src/content/extensions/<slug>.md`): `title`, `description`, `repo`, `features[]`, `permissions[{name, reason}]` (every manifest permission and host), `privacyUpdated`, optional `chromeId` (set only once the store item is live; the store link renders only then). Extensions are listed automatically on /projects in a "Browser extensions" group; no `projects` entry needed. The `/projects/<slug>/privacy/` URL is registered with the Chrome Web Store: don't move it, and bump `privacyUpdated` whenever the policy text changes.
+Extension frontmatter (`src/content/extensions/<slug>.md`): `title`, `description`, `repo`, `platform` (`chrome` default, or `vscode`), `features[]`, `permissions[{name, reason}]` (Chrome: every manifest permission and host; VS Code: what it reads, writes or signs in to), `privacyUpdated`, optional `chromeId` / `marketplaceId` (`publisher.name`; set only once the store item is live; the store link renders only then). Extensions are listed automatically on /projects in a "Browser extensions" or "VS Code extensions" group; no `projects` entry needed. Each VS Code extension's `package.json` `homepage` points to `https://igorsirotin.dev/projects/<slug>/`. The `/projects/<slug>/privacy/` URL is registered with the Chrome Web Store: don't move it, and bump `privacyUpdated` whenever the policy text changes.
 
 Voice: first person, concrete, short, no marketing verbs, no exclamation marks, no emoji.
 

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SectionLabel from "../../../components/SectionLabel.astro";
-import { getExtensions, chromeStoreUrl, type Extension } from "../../../lib/extensions";
+import { getExtensions, chromeStoreUrl, marketplaceUrl, type Extension } from "../../../lib/extensions";
 import { SITE } from "../../../site";
 
 export async function getStaticPaths() {
@@ -10,7 +10,8 @@ export async function getStaticPaths() {
 }
 
 const { ext } = Astro.props as { ext: Extension };
-const { title, description, repo, chromeId, features, permissions } = ext.data;
+const { title, description, repo, platform, chromeId, marketplaceId, features, permissions } = ext.data;
+const isVsCode = platform === "vscode";
 ---
 
 <BaseLayout title={title} description={description}>
@@ -25,7 +26,15 @@ const { title, description, repo, chromeId, features, permissions } = ext.data;
       <SectionLabel as="h2">Install</SectionLabel>
       <ul class="links">
         {
-          chromeId ? (
+          isVsCode ? (
+            marketplaceId ? (
+              <li>
+                <a href={marketplaceUrl(marketplaceId)}>VS Code Marketplace</a>
+              </li>
+            ) : (
+              <li class="muted">Not on the VS Code Marketplace yet. It can be built into a .vsix from the source.</li>
+            )
+          ) : chromeId ? (
             <li>
               <a href={chromeStoreUrl(chromeId)}>Chrome Web Store</a>
             </li>
@@ -49,7 +58,7 @@ const { title, description, repo, chromeId, features, permissions } = ext.data;
     }
 
     <section class="block">
-      <SectionLabel as="h2">Permissions</SectionLabel>
+      <SectionLabel as="h2">{isVsCode ? "What it accesses" : "Permissions"}</SectionLabel>
       <dl class="perms">
         {
           permissions.map((p) => (
