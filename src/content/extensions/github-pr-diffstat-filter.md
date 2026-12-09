@@ -2,6 +2,7 @@
 title: GitHub PR Diffstat Filter
 description: Shows pull request line counts on GitHub without lockfiles and other paths you choose to ignore.
 repo: https://github.com/igor-sirotin/github-pr-diffstat-filter
+chromeId: dkhggeakpkdjmlhkgnemoboibpggcckg
 features:
   - Replaces the +/− line counts in a pull request header with counts that leave out files matching your patterns, such as lockfiles. The original counts stay next to them.
   - Once you mark files as viewed, shows how many lines are left to review.

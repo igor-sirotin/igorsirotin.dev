@@ -2,6 +2,7 @@
 title: GitHub PR Checks Expander
 description: Shows every CI job in a GitHub pull request's checks list at once, with no inner scrollbar.
 repo: https://github.com/igor-sirotin/github-pr-checks-expander
+chromeId: iijhpknndjnnoikhfpfcpnaidfnhoijm
 features:
   - Removes the height limit on the checks list in a pull request's merge box, so every job is visible without scrolling inside it.
   - Gives the commit status popover more room.
