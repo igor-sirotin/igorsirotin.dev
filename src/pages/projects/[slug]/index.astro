@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SectionLabel from "../../../components/SectionLabel.astro";
 import { getExtensions, chromeStoreUrl, marketplaceUrl, type Extension } from "../../../lib/extensions";
@@ -10,7 +11,8 @@ export async function getStaticPaths() {
 }
 
 const { ext } = Astro.props as { ext: Extension };
-const { title, description, repo, platform, chromeId, marketplaceId, features, permissions } = ext.data;
+const { title, description, repo, platform, chromeId, marketplaceId, features, permissions, icon, screenshots } =
+  ext.data;
 const isVsCode = platform === "vscode";
 ---
 
@@ -18,7 +20,10 @@ const isVsCode = platform === "vscode";
   <a href="/projects" class="back">← Projects</a>
   <article class="ext">
     <header>
-      <h1 class="title">{title}</h1>
+      <h1 class="title">
+        {icon && <Image class="icon" src={icon} alt="" width={32} height={32} densities={[1, 2]} />}
+        {title}
+      </h1>
       <p class="lede">{description}</p>
     </header>
 
@@ -53,6 +58,28 @@ const isVsCode = platform === "vscode";
           <ul class="prose list">
             {features.map((f) => <li>{f}</li>)}
           </ul>
+        </section>
+      )
+    }
+
+    {
+      screenshots.length > 0 && (
+        <section class="block">
+          <SectionLabel as="h2" count={screenshots.length}>
+            Screenshots
+          </SectionLabel>
+          <div class="shots">
+            {screenshots.map((s) => (
+              <a class="shot" href={s.src.src}>
+                <Image
+                  src={s.src}
+                  alt={s.alt}
+                  widths={[640, 1280].filter((w) => w <= s.src.width)}
+                  sizes="(max-width: 704px) 100vw, 656px"
+                />
+              </a>
+            ))}
+          </div>
         </section>
       )
     }
@@ -99,6 +126,14 @@ const isVsCode = platform === "vscode";
     gap: var(--space-9);
     max-width: var(--measure);
   }
+  /* Icon as tall as the title's capitals and ascenders, sitting on its baseline. */
+  .title .icon {
+    display: inline-block;
+    width: 0.74em;
+    height: 0.74em;
+    margin-right: 0.3em;
+    vertical-align: 0;
+  }
   .title {
     font-family: var(--font-display);
     font-weight: var(--weight-regular);
@@ -114,6 +149,24 @@ const isVsCode = platform === "vscode";
     display: flex;
     flex-direction: column;
     gap: var(--space-5);
+  }
+  .shots {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+  }
+  .shot {
+    align-self: flex-start;
+    border: 1px solid var(--border);
+    line-height: 0;
+  }
+  .shot:hover {
+    border-color: var(--border-strong);
+  }
+  .shot img {
+    display: block;
+    max-width: 100%;
+    height: auto;
   }
   .links {
     display: flex;

@@ -34,6 +34,7 @@ src/
   content/blog/         # posts: <slug>.md|mdx  -> /blog/<slug>/
   content/projects/     # projects: <slug>.md   -> listed on /projects
   content/extensions/   # browser + VS Code extensions: <slug>.md -> /projects/<slug>/ and /projects/<slug>/privacy/
+  assets/extensions/    # extension icons and screenshots, referenced from content/extensions/*.md
   layouts/BaseLayout.astro   # <head>, header, footer
   components/           # NavLink, SectionLabel, ProjectRow, EmptyState (ports of design-system components)
   lib/posts.ts          # getPosts(), isoDate(), readTime()
@@ -53,7 +54,7 @@ The design lives in Claude Design, not in this repo:
 Rules to follow when changing UI (from the design system README):
 - Grayscale only. The single chromatic token is `--status-live`, for a "live" dot. Emphasis is by inversion, never hue.
 - Use CSS variables from `tokens.css` / `global.css`; do not hard-code colours, sizes or fonts.
-- One centred column, `--page-max` 704px, 24px gutter. Hairlines (1px `--border`), not boxes. No images, gradients, shadows, emoji.
+- One centred column, `--page-max` 704px, 24px gutter. Hairlines (1px `--border`), not boxes. No images, gradients, shadows, emoji. Exception: extension icons and screenshots (below).
 - Instrument Serif for display/titles, Geist for text, Geist Mono for metadata. Weights 400/500 only.
 - Dark mode follows the OS via `prefers-color-scheme`; no toggle.
 - ISO dates (`2026-12-05`) in mono. Sentence case everywhere; UPPERCASE only for mono section labels.
@@ -87,7 +88,7 @@ order: 0                  # optional, lower first within the page
 ---
 ```
 
-Extension frontmatter (`src/content/extensions/<slug>.md`): `title`, `description`, `repo`, `platform` (`chrome` default, or `vscode`), `features[]`, `permissions[{name, reason}]` (Chrome: every manifest permission and host; VS Code: what it reads, writes or signs in to), `privacyUpdated`, optional `chromeId` / `marketplaceId` (`publisher.name`; set only once the store item is live; the store link renders only then). Extensions are listed automatically on /projects in a "Browser extensions" or "VS Code extensions" group; no `projects` entry needed. Each VS Code extension's `package.json` `homepage` points to `https://igorsirotin.dev/projects/<slug>/`. The `/projects/<slug>/privacy/` URL is registered with the Chrome Web Store: don't move it, and bump `privacyUpdated` whenever the policy text changes.
+Extension frontmatter (`src/content/extensions/<slug>.md`): `title`, `description`, `repo`, `platform` (`chrome` default, or `vscode`), `features[]`, `permissions[{name, reason}]` (Chrome: every manifest permission and host; VS Code: what it reads, writes or signs in to), `privacyUpdated`, optional `icon` and `screenshots[{src, alt}]` (files in `src/assets/extensions/<slug>/`, paths relative to the .md; Astro converts them to WebP at build; take them from the extension repo's `icons/`, `images/`, `store/out/` or `docs/`), optional `chromeId` / `marketplaceId` (`publisher.name`; set only once the store item is live; the store link renders only then). Extensions are listed automatically on /projects in a "Browser extensions" or "VS Code extensions" group; no `projects` entry needed. Each VS Code extension's `package.json` `homepage` points to `https://igorsirotin.dev/projects/<slug>/`. The `/projects/<slug>/privacy/` URL is registered with the Chrome Web Store: don't move it, and bump `privacyUpdated` whenever the policy text changes.
 
 Voice: first person, concrete, short, no marketing verbs, no exclamation marks, no emoji.
 

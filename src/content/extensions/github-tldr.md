@@ -16,6 +16,10 @@ permissions:
     reason: Asked for only when you save a different OpenAI-compatible API base URL, and only for that one site.
   - name: github.com
     reason: Adds the TLDR menu entry and button, and shows each summary above its comment or file.
+icon: ../../assets/extensions/github-tldr/icon.png
+screenshots:
+  - src: ../../assets/extensions/github-tldr/screenshot-1.png
+    alt: The options page with the API key, model, base URL and summary cache.
 privacyUpdated: 2026-12-10
 order: 3
 ---
