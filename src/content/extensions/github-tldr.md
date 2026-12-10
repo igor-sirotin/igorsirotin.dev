@@ -12,6 +12,8 @@ permissions:
     reason: Keeps your API key, model and API base URL, and the summaries already made.
   - name: api.openai.com
     reason: Sends the text you chose to summarize to the OpenAI API, with your key.
+  - name: Other API endpoints (optional)
+    reason: Asked for only when you save a different OpenAI-compatible API base URL, and only for that one site.
   - name: github.com
     reason: Adds the TLDR menu entry and button, and shows each summary above its comment or file.
 privacyUpdated: 2026-12-10
@@ -31,7 +33,7 @@ Removing the extension deletes all of it.
 
 ## What it sends, and where
 
-Nothing is sent until you choose TLDR on a comment or a Markdown file. Then the extension's service worker sends the text of that one comment or file, cut to its first 12,000 characters, to the OpenAI API at `api.openai.com`, with your API key, and shows the summary that comes back. If you set another API base URL in the options, the text and your key go there instead; it has to use https. Nothing else is sent: no page addresses, no account details, nothing about your other comments. OpenAI handles these requests under your agreement with OpenAI and the [OpenAI Privacy Policy](https://openai.com/policies/privacy-policy/).
+Nothing is sent until you choose TLDR on a comment or a Markdown file. Then the extension's service worker sends the text of that one comment or file, cut to its first 12,000 characters, to the OpenAI API at `api.openai.com`, with your API key, and shows the summary that comes back. If you set another API base URL in the options, the text and your key go there instead, once you allow the extension to reach that site; it has to use https, or plain http on `localhost`. Nothing else is sent: no page addresses, no account details, nothing about your other comments. OpenAI handles these requests under your agreement with OpenAI and the [OpenAI Privacy Policy](https://openai.com/policies/privacy-policy/).
 
 To find summaries it already has, the extension reads the comments and files on the GitHub pages you open, locally. That text is not stored or sent anywhere unless you choose TLDR.
 
