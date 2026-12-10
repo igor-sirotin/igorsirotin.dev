@@ -15,6 +15,7 @@ permissions:
     reason: Keeps an in-memory index of file names in the open workspace to resolve links. Reads .obsidian/app.json for the new-note folder.
   - name: New notes
     reason: Creates an empty note only when you follow a link to a missing one and confirm.
+icon: ../../assets/extensions/obsidian-style-links/icon.png
 privacyUpdated: 2026-12-07
 order: 0
 ---

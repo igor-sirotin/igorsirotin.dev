@@ -12,6 +12,12 @@ permissions:
     reason: Keeps your two languages and whether flipping is on.
   - name: translate.google.com
     reason: Reads which language Google Translate detected and selects the target language on the page.
+icon: ../../assets/extensions/gt-flip/icon.png
+screenshots:
+  - src: ../../assets/extensions/gt-flip/screenshot-1.png
+    alt: Google Translate with English typed in and the target switched to Russian.
+  - src: ../../assets/extensions/gt-flip/screenshot-2.png
+    alt: The toolbar popup where the two languages are picked.
 privacyUpdated: 2026-12-10
 order: 2
 ---

@@ -12,6 +12,12 @@ permissions:
     reason: Keeps your path patterns and optional GitHub tokens.
   - name: github.com
     reason: Reads the diffstat on pull request pages and replaces it with the filtered counts.
+icon: ../../assets/extensions/github-pr-diffstat-filter/icon.png
+screenshots:
+  - src: ../../assets/extensions/github-pr-diffstat-filter/screenshot-1.png
+    alt: Pull request diffstats with lockfiles left out and a count of files left to review, in light and dark themes.
+  - src: ../../assets/extensions/github-pr-diffstat-filter/screenshot-2.png
+    alt: The options page with file patterns and read-only tokens per organization.
 privacyUpdated: 2026-12-06
 order: 0
 ---

@@ -15,6 +15,10 @@ permissions:
     reason: Fetches the file at the linked commit to render the snippet.
   - name: Markdown preview
     reason: Adds a markdown-it plugin and one stylesheet to the built-in preview.
+icon: ../../assets/extensions/github-permalink-snippets/icon.png
+screenshots:
+  - src: ../../assets/extensions/github-permalink-snippets/screenshot-1.png
+    alt: The Markdown preview in VS Code with GitHub permalinks rendered as code snippets.
 privacyUpdated: 2026-12-07
 order: 1
 ---

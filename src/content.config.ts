@@ -37,34 +37,40 @@ const projects = defineCollection({
 // For Chrome extensions that URL is registered with the Chrome Web Store.
 const extensions = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/extensions" }),
-  schema: z.object({
-    title: z.string(),
-    // One sentence, ends with a period.
-    description: z.string(),
-    repo: z.url(),
-    // Where it runs: decides the /projects group and the install links.
-    platform: z.enum(["chrome", "vscode"]).default("chrome"),
-    // Chrome Web Store item ID (platform: chrome). Leave unset until the item is published:
-    // the store link only renders when it is present.
-    chromeId: z
-      .string()
-      .regex(/^[a-p]{32}$/)
-      .optional(),
-    // VS Code Marketplace item, `<publisher>.<name>` (platform: vscode). Leave unset
-    // until it is published: the Marketplace link only renders when it is present.
-    marketplaceId: z
-      .string()
-      .regex(/^[\w-]+\.[\w-]+$/)
-      .optional(),
-    // What the extension does, one short sentence each.
-    features: z.array(z.string()).default([]),
-    // Chrome: every permission and host the manifest asks for, with the reason.
-    // VS Code: what it reads, writes or signs in to, with the reason.
-    permissions: z.array(z.object({ name: z.string(), reason: z.string() })).default([]),
-    // Date of the last change to the privacy policy text.
-    privacyUpdated: z.coerce.date(),
-    order: z.number().default(0),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      // One sentence, ends with a period.
+      description: z.string(),
+      repo: z.url(),
+      // Where it runs: decides the /projects group and the install links.
+      platform: z.enum(["chrome", "vscode"]).default("chrome"),
+      // Chrome Web Store item ID (platform: chrome). Leave unset until the item is published:
+      // the store link only renders when it is present.
+      chromeId: z
+        .string()
+        .regex(/^[a-p]{32}$/)
+        .optional(),
+      // VS Code Marketplace item, `<publisher>.<name>` (platform: vscode). Leave unset
+      // until it is published: the Marketplace link only renders when it is present.
+      marketplaceId: z
+        .string()
+        .regex(/^[\w-]+\.[\w-]+$/)
+        .optional(),
+      // What the extension does, one short sentence each.
+      features: z.array(z.string()).default([]),
+      // Chrome: every permission and host the manifest asks for, with the reason.
+      // VS Code: what it reads, writes or signs in to, with the reason.
+      permissions: z.array(z.object({ name: z.string(), reason: z.string() })).default([]),
+      // Date of the last change to the privacy policy text.
+      privacyUpdated: z.coerce.date(),
+      // Square icon, from the extension repo (icons/icon128.png or images/icon.png).
+      // Paths are relative to the .md file: ../../assets/extensions/<slug>/icon.png.
+      icon: image().optional(),
+      // Store or README screenshots, shown on /projects/<slug>/ in this order.
+      screenshots: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+      order: z.number().default(0),
+    }),
 });
 
 export const collections = { blog, projects, extensions };
