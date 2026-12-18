@@ -1,6 +1,6 @@
 ---
 title: sharelocation.ru
-description: Site of Скинь Локацию, a travel board game I made with Susanna Bekker, with a shop and a free online quiz to practise on.
+description: Site of Share Location, Susanna Bekker's travel board game, built on Tilda. I did the game's 3D modelling and part of its design.
 group: Websites
 url: https://sharelocation.ru/
 ---
