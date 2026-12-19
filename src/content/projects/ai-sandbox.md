@@ -1,6 +1,6 @@
 ---
 title: ai-sandbox
-description: One Lima VM per project on macOS for running coding agents like Claude Code with permission prompts off, each with its own GitHub identity, tokens and signing key.
+description: Per-project VMs for coding agents with permission prompts off, each with its own GitHub identity, token and signing key.
 group: Developer tools
 url: https://github.com/igor-sirotin/ai-sandbox
 ---
