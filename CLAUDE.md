@@ -60,7 +60,7 @@ Standalone calculators live in their own public repos and are published at `igor
 
 - Each is a git submodule under `apps/`, pinned to a commit. `npm run dev`/`build` copy the files listed in `scripts/apps.mjs` into `public/<slug>/`; nothing else from the app repo is published. CI checks out submodules.
 - Clone with `git clone --recurse-submodules`, or run `git submodule update --init` once.
-- Publishing a new app version is a submodule bump in this repo. Dependabot opens those PRs daily; merging one publishes the app. Point submodules only at commits on the app's `main`.
+- Publishing a new app version is a submodule bump in this repo. Dependabot opens those PRs daily; merging one publishes the app. App JS runs on the main origin, so review a bump like site code. Point submodules only at commits on the app's `main`.
 - The apps are plain HTML/CSS/JS with no build step. They follow the design system through their own `tokens.css` (verbatim copy) and shared `base.css`, self-host their fonts and make no third-party requests. Keep it that way.
 - To add one: add the submodule, an entry in `scripts/apps.mjs`, its two paths in `.gitignore`, and a `projects` entry with `url: /<slug>/` and its logo as `icon`.
 
