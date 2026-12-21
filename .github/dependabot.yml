@@ -18,8 +18,3 @@ updates:
     groups:
       actions:
         patterns: ["*"]
-  # Web apps under apps/ (rent-or-buy-uk, revolut-breakeven-plan): a bump PR publishes their latest main.
-  - package-ecosystem: gitsubmodule
-    directory: /
-    schedule:
-      interval: daily

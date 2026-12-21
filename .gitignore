@@ -2,10 +2,6 @@
 dist/
 .astro/
 
-# web apps copied from apps/ by scripts/sync-apps.mjs
-public/rent-or-buy/
-public/revolut-breakeven/
-
 # dependencies
 node_modules/
 

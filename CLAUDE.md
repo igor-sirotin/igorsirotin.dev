@@ -5,7 +5,7 @@ The site is meant to be largely AI-managed: keep everything as code in this repo
 
 ## Stack
 
-- Astro 7, `output: "static"`. `npm run build` writes plain HTML/CSS to `dist/`. No client JS on Astro pages; keep it that way unless a feature genuinely needs it. The web apps below are the exception.
+- Astro 7, `output: "static"`. `npm run build` writes plain HTML/CSS to `dist/`. No client JS on any page today; keep it that way unless a feature genuinely needs it.
 - Content collections (`src/content.config.ts`): `blog` (MD/MDX), `projects` (MD frontmatter) and `extensions` (MD; browser and VS Code extensions; body is the privacy policy).
 - `@astrojs/mdx`, `@astrojs/rss` (`/rss.xml`), `@astrojs/sitemap` (`/sitemap-index.xml`).
 - Fonts are self-hosted via `@fontsource` (Instrument Serif, Geist, Geist Mono). Do not add Google Fonts or other third-party requests.
@@ -43,26 +43,21 @@ src/
   styles/global.css     # base element styles + composite type tokens
   assets/projects/      # optional project icons (web app logos), referenced from content/projects/*.md
 public/                 # favicon.svg, robots.txt
-apps/                   # web apps, git submodules (see "Web apps")
-scripts/apps.mjs        # which apps are published at /<slug>/ and which of their files
-scripts/sync-apps.mjs   # predev/prebuild: copies those files into public/<slug>/ (gitignored)
 infra/README.md         # hosting (GitHub Pages) and DNS records
 ```
 
 ## Web apps
 
-Standalone calculators live in their own public repos and are published at `igorsirotin.dev/<slug>/`:
+Standalone calculators are separate sites: each lives in its own public repo and is served by that repo's GitHub Pages on a subdomain.
 
-| Slug | Repo |
+| URL | Repo |
 | --- | --- |
-| `/rent-or-buy/` | `igor-sirotin/rent-or-buy-uk` |
-| `/revolut-breakeven/` | `igor-sirotin/revolut-breakeven-plan` |
+| `https://rent-or-buy.igorsirotin.dev/` | `igor-sirotin/rent-or-buy-uk` |
+| `https://revolut-breakeven.igorsirotin.dev/` | `igor-sirotin/revolut-breakeven-plan` |
 
-- Each is a git submodule under `apps/`, pinned to a commit. `npm run dev`/`build` copy the files listed in `scripts/apps.mjs` into `public/<slug>/`; nothing else from the app repo is published. CI checks out submodules.
-- Clone with `git clone --recurse-submodules`, or run `git submodule update --init` once.
-- Publishing a new app version is a submodule bump in this repo. Dependabot opens those PRs daily; merging one publishes the app. App JS runs on the main origin, so review a bump like site code. Point submodules only at commits on the app's `main`.
+- Merging to an app's `main` publishes it; this repo only lists it on /projects (a `projects` entry with the app URL and its logo as `icon`).
 - The apps are plain HTML/CSS/JS with no build step. They follow the design system through their own `tokens.css` (verbatim copy) and shared `base.css`, self-host their fonts and make no third-party requests. Keep it that way.
-- To add one: add the submodule, an entry in `scripts/apps.mjs`, its two paths in `.gitignore`, and a `projects` entry with `url: /<slug>/` and its logo as `icon`.
+- Their DNS records (CNAME to `igor-sirotin.github.io`, DNS only) are listed in `infra/README.md`. A new app needs a new record, which needs Igor's approval.
 
 ## Design source
 

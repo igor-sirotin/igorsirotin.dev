@@ -24,6 +24,15 @@ Records for the site. Keep them **DNS only (grey cloud)** so GitHub can issue an
 | CNAME | www  | igor-sirotin.github.io   |
 
 GitHub redirects `www.igorsirotin.dev` to the apex automatically.
+
+Web apps with their own repo and GitHub Pages site (custom domain from the repo's `CNAME` file, set in that repo's Settings → Pages):
+
+| Type  | Name              | Content                  | Repo |
+| ----- | ----------------- | ------------------------ | ---- |
+| CNAME | rent-or-buy       | igor-sirotin.github.io   | igor-sirotin/rent-or-buy-uk |
+| CNAME | revolut-breakeven | igor-sirotin.github.io   | igor-sirotin/revolut-breakeven-plan |
+
+All DNS only (grey cloud), like the records above.
 Email records (iCloud+ MX/SPF/DKIM/DMARC) live alongside these; don't touch them when changing site records.
 
 DNS is applied by hand for now. Moving it to code (e.g. DNSControl with a Cloudflare API token in Actions secrets) is a follow-up.
