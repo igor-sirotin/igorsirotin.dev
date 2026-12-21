@@ -1,0 +1,6 @@
+[submodule "apps/rent-or-buy-uk"]
+	path = apps/rent-or-buy-uk
+	url = https://github.com/igor-sirotin/rent-or-buy-uk
+[submodule "apps/revolut-breakeven-plan"]
+	path = apps/revolut-breakeven-plan
+	url = https://github.com/igor-sirotin/revolut-breakeven-plan
