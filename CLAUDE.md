@@ -41,9 +41,23 @@ src/
   pages/                # /, /projects, /blog, /blog/[...slug], /projects/[slug] (extension pages), /support, /rss.xml, 404
   styles/tokens.css     # design tokens, copied verbatim from the design system
   styles/global.css     # base element styles + composite type tokens
+  assets/projects/      # optional project icons (web app logos), referenced from content/projects/*.md
 public/                 # favicon.svg, robots.txt
 infra/README.md         # hosting (GitHub Pages) and DNS records
 ```
+
+## Web apps
+
+Standalone calculators are separate sites: each lives in its own public repo and is served by that repo's GitHub Pages on a subdomain.
+
+| URL | Repo |
+| --- | --- |
+| `https://rent-or-buy.igorsirotin.dev/` | `igor-sirotin/rent-or-buy-uk` |
+| `https://revolut-breakeven.igorsirotin.dev/` | `igor-sirotin/revolut-breakeven-plan` |
+
+- Merging to an app's `main` publishes it; this repo only lists it on /projects (a `projects` entry with the app URL and its logo as `icon`).
+- The apps are plain HTML/CSS/JS with no build step. They follow the design system through their own `tokens.css` (verbatim copy) and shared `base.css`, self-host their fonts and make no third-party requests. Keep it that way.
+- Their DNS records (CNAME to `igor-sirotin.github.io`, DNS only) are listed in `infra/README.md`. A new app needs a new record, which needs Igor's approval.
 
 ## Design source
 
@@ -74,7 +88,7 @@ draft: true                        # optional; drafts only render in `npm run de
 ---
 ```
 
-Project frontmatter (`src/content/projects/<slug>.md`):
+Project frontmatter (`src/content/projects/<slug>.md`; optional `icon` is a square SVG/PNG under `src/assets/projects/<slug>/`, path relative to the .md; a project without one sets `placeholder: terminal | window | globe` (developer tool, web app, website), drawn as a dashed tile per the design system's ProjectRow so every row on /projects has a tile):
 
 ```yaml
 ---

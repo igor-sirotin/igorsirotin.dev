@@ -19,17 +19,22 @@ const blog = defineCollection({
 // Projects: src/content/projects/<slug>.md (frontmatter only; body optional).
 const projects = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/projects" }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    // Section the project is listed under on /projects, e.g. "Messaging".
-    group: z.string(),
-    // External URL, or a site path such as /projects/<slug>/.
-    url: z.union([z.url(), z.string().startsWith("/")]),
-    year: z.string().optional(),
-    meta: z.array(z.string()).max(3).default([]),
-    order: z.number().default(0),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      // Section the project is listed under on /projects, e.g. "Messaging".
+      group: z.string(),
+      // External URL, or a site path such as /projects/<slug>/.
+      url: z.union([z.url(), z.string().startsWith("/")]),
+      year: z.string().optional(),
+      meta: z.array(z.string()).max(3).default([]),
+      order: z.number().default(0),
+      // Optional square icon, e.g. a web app's logo: ../../assets/projects/<slug>/icon.svg.
+      icon: image().optional(),
+      // Without an icon: the kind glyph for the dashed placeholder tile (design system ProjectRow).
+      placeholder: z.enum(["terminal", "window", "globe"]).optional(),
+    }),
 });
 
 // Browser and VS Code extensions: src/content/extensions/<slug>.md -> /projects/<slug>/.
