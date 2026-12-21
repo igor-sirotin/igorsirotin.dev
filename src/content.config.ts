@@ -32,6 +32,8 @@ const projects = defineCollection({
       order: z.number().default(0),
       // Optional square icon, e.g. a web app's logo: ../../assets/projects/<slug>/icon.svg.
       icon: image().optional(),
+      // Without an icon: the kind glyph for the dashed placeholder tile (design system ProjectRow).
+      placeholder: z.enum(["terminal", "window", "globe"]).optional(),
     }),
 });
 

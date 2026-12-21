@@ -88,7 +88,7 @@ draft: true                        # optional; drafts only render in `npm run de
 ---
 ```
 
-Project frontmatter (`src/content/projects/<slug>.md`; optional `icon` is a square SVG/PNG under `src/assets/projects/<slug>/`, path relative to the .md):
+Project frontmatter (`src/content/projects/<slug>.md`; optional `icon` is a square SVG/PNG under `src/assets/projects/<slug>/`, path relative to the .md; a project without one sets `placeholder: terminal | window | globe` (developer tool, web app, website), drawn as a dashed tile per the design system's ProjectRow so every row on /projects has a tile):
 
 ```yaml
 ---

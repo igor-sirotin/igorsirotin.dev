@@ -1,11 +1,14 @@
 ---
 // Design system: ProjectRow. A project or post entry: title, one-line description, meta, year/date.
-// Optional square icon (extensions) sits left of the text.
+// Optional square icon (extensions, web app logos) sits left of the text; without one, `placeholder`
+// draws a dashed tile with a kind glyph so the column stays aligned.
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import { PLACEHOLDER_GLYPHS, type Placeholder } from "../lib/placeholders";
 
 interface Props {
   icon?: ImageMetadata;
+  placeholder?: Placeholder;
   title: string;
   href: string;
   description?: string;
@@ -13,15 +16,32 @@ interface Props {
   year?: string;
   external?: boolean;
 }
-const { icon, title, href, description, meta = [], year, external = false } = Astro.props;
+const { icon, placeholder, title, href, description, meta = [], year, external = false } = Astro.props;
 ---
 
 <a
-  class:list={["row", { "has-icon": icon }]}
+  class:list={["row", { "has-icon": icon || placeholder }]}
   href={href}
   {...external ? { target: "_blank", rel: "noopener" } : {}}
 >
   {icon && <Image class="icon" src={icon} alt="" width={32} height={32} densities={[1, 2]} />}
+  {
+    !icon && placeholder && (
+      <span class="icon placeholder" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          set:html={PLACEHOLDER_GLYPHS[placeholder]}
+        />
+      </span>
+    )
+  }
   <div class="main">
     <span class="title">{title}</span>
     {description && <span class="description">{description}</span>}
@@ -59,6 +79,16 @@ const { icon, title, href, description, meta = [], year, external = false } = As
     width: var(--space-8);
     height: var(--space-8);
     margin-top: var(--space-1);
+  }
+  .placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: 1px dashed var(--icon-placeholder);
+    /* Same corner as the logo tiles: rx 12 on a 64 grid. */
+    border-radius: calc(var(--space-8) * 12 / 64);
+    color: var(--icon-placeholder);
   }
   .row:hover {
     background: var(--bg-subtle);
