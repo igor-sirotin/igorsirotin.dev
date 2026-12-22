@@ -3,9 +3,9 @@
 export const SITE = {
   name: "Igor Sirotin",
   url: "https://igorsirotin.dev",
-  // Main-page tagline (from the Claude Design "Home" board).
+  // Main-page tagline (from the Claude Design "Home" board). "\n" is a line break.
   tagline:
-    "C++/Go developer turned product lead, now shipping decentralised messaging at Logos.",
+    "C++/Go developer turned product lead,\nnow shipping decentralised messaging at Logos.",
   description:
     "Igor Sirotin: C++/Go developer turned product lead, now shipping decentralised messaging at Logos.",
   footerNote: "No newsletter, no cookie banner.",
