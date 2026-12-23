@@ -55,9 +55,10 @@ Standalone apps are separate sites: each lives in its own public repo and is ser
 | `https://rent-or-buy.igorsirotin.dev/` | `igor-sirotin/rent-or-buy-uk` |
 | `https://revolut-breakeven.igorsirotin.dev/` | `igor-sirotin/revolut-breakeven-plan` |
 | `https://offsite-locator.igorsirotin.dev/` | `igor-sirotin/offsite-locator` |
+| `https://compare-messengers.igorsirotin.dev/` | `igor-sirotin/messaging-comparison` |
 
 - Merging to an app's `main` publishes it; this repo only lists it on /projects (a `projects` entry with the app URL and its logo as `icon`).
-- The calculators are plain HTML/CSS/JS with no build step; offsite-locator is React on Vite, deployed by its own workflow. They all follow the design system through their own `tokens.css` (verbatim copy) and shared `base.css`, self-host their fonts and make no third-party requests (offsite-locator has one, the flight route file on GitHub). Keep it that way.
+- The calculators are plain HTML/CSS/JS with no build step; offsite-locator and messaging-comparison are React on Vite, each deployed by its own workflow. They all follow the design system through their own `tokens.css` (verbatim copy) and shared `base.css`, self-host their fonts and make no third-party requests (offsite-locator has one, the flight route file on GitHub). Keep it that way.
 - Their DNS records (CNAME to `igor-sirotin.github.io`, DNS only) are listed in `infra/README.md`. A new app needs a new record, which needs Igor's approval.
 
 ## Design source
