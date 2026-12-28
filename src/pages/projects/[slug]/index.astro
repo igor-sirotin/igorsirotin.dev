@@ -65,9 +65,7 @@ const isVsCode = platform === "vscode";
     {
       screenshots.length > 0 && (
         <section class="block">
-          <SectionLabel as="h2" count={screenshots.length}>
-            Screenshots
-          </SectionLabel>
+          <SectionLabel as="h2">Screenshots</SectionLabel>
           <div class="shots">
             {screenshots.map((s) => (
               <a class="shot" href={s.src.src}>
