@@ -70,7 +70,7 @@ The design lives in Claude Design, not in this repo:
 Rules to follow when changing UI (from the design system README):
 - Grayscale only. The single chromatic token is `--status-live`, for a "live" dot. Emphasis is by inversion, never hue.
 - Use CSS variables from `tokens.css` / `global.css`; do not hard-code colours, sizes or fonts.
-- One centred column, `--page-max` 704px, 24px gutter. Hairlines (1px `--border`), not boxes. No images, gradients, shadows, emoji. Exception: extension icons and screenshots (below).
+- One centred column, `--page-max` 704px, 24px gutter. Hairlines (1px `--border`), not boxes. Project and post rows have no line between them, only the section label's rule. No images, gradients, shadows, emoji. Exception: extension icons and screenshots (below).
 - Instrument Serif for display/titles, Geist for text, Geist Mono for metadata. Weights 400/500 only.
 - Dark mode follows the OS via `prefers-color-scheme`; no toggle.
 - ISO dates (`2026-12-05`) in mono. Sentence case everywhere; UPPERCASE only for mono section labels.

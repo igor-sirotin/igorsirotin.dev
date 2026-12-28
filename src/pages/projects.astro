@@ -53,9 +53,7 @@ for (const [platform, group] of Object.entries(PLATFORM_GROUPS)) {
     ) : (
       [...groups].map(([group, items]) => (
         <section class="group">
-          <SectionLabel as="h2" count={items.length}>
-            {group}
-          </SectionLabel>
+          <SectionLabel as="h2">{group}</SectionLabel>
           <div>
             {items.map((p) => (
               <ProjectRow
