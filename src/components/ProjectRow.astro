@@ -1,5 +1,6 @@
 ---
 // Design system: ProjectRow. A project or post entry: title, one-line description, meta, year/date.
+// Rows have no lines between them: spacing separates rows, the SectionLabel rule separates groups.
 // Optional square icon (extensions, web app logos) sits left of the text; without one, `placeholder`
 // draws a dashed tile with a kind glyph so the column stays aligned.
 import { Image } from "astro:assets";
@@ -65,7 +66,8 @@ const { icon, placeholder, title, href, description, meta = [], year, external =
     gap: var(--space-4) var(--space-6);
     align-items: baseline;
     padding: var(--space-6) var(--space-2);
-    border-bottom: 1px solid var(--border);
+    /* Clears the underline that global.css gives every link. */
+    border-bottom: 0;
     background: transparent;
     color: var(--text-primary);
     text-decoration: none;
@@ -92,7 +94,6 @@ const { icon, placeholder, title, href, description, meta = [], year, external =
   }
   .row:hover {
     background: var(--bg-subtle);
-    border-bottom-color: var(--border);
   }
   .main {
     display: flex;
