@@ -6,7 +6,7 @@ The site is meant to be largely AI-managed: keep everything as code in this repo
 ## Stack
 
 - Astro 7, `output: "static"`. `npm run build` writes plain HTML/CSS to `dist/`. No client JS on any page today; keep it that way unless a feature genuinely needs it.
-- Content collections (`src/content.config.ts`): `blog` (MD/MDX), `projects` (MD frontmatter) and `extensions` (MD; browser and VS Code extensions; body is the privacy policy).
+- Content collections (`src/content.config.ts`): `blog` (MD/MDX), `projects` (MD frontmatter; for my web apps the body is the privacy policy) and `extensions` (MD; browser and VS Code extensions; body is the privacy policy).
 - `@astrojs/mdx`, `@astrojs/rss` (`/rss.xml`), `@astrojs/sitemap` (`/sitemap-index.xml`).
 - Fonts are self-hosted via `@fontsource` (Instrument Serif, Geist, Geist Mono). Do not add Google Fonts or other third-party requests.
 - Node >= 22.23 (see `.nvmrc`, `engines`).
@@ -32,7 +32,7 @@ src/
   site.ts               # site copy (name, tagline, footer note), nav, "Elsewhere" links
   content.config.ts     # collection schemas
   content/blog/         # posts: <slug>.md|mdx  -> /blog/<slug>/
-  content/projects/     # projects: <slug>.md   -> listed on /projects
+  content/projects/     # projects: <slug>.md   -> listed on /projects; web apps also /projects/<slug>/privacy/
   content/extensions/   # browser + VS Code extensions: <slug>.md -> /projects/<slug>/ and /projects/<slug>/privacy/
   assets/extensions/    # extension icons and screenshots, referenced from content/extensions/*.md
   layouts/BaseLayout.astro   # <head>, header, footer
@@ -101,6 +101,7 @@ url: https://github.com/...
 year: "2025"              # optional
 meta: [Library]           # optional, max 3
 order: 0                  # optional, lower first within the page
+privacyUpdated: 2026-12-30 # my web apps only: date of the policy text in the body
 ---
 ```
 
@@ -108,7 +109,7 @@ Extension frontmatter (`src/content/extensions/<slug>.md`): `title`, `descriptio
 
 Voice: first person, concrete, short, no marketing verbs, no exclamation marks, no emoji.
 
-`/privacy/` covers the site and the web apps, which link to it from their footers. When an app starts to store or send something new, or a page adds a request to another host, update it and its date in the same change.
+Each of my web apps has its own privacy policy at `/projects/<slug>/privacy/`, linked from the app's footer: the Markdown body of its `projects` entry plus `privacyUpdated`. `/privacy/` covers only this site and lists all policies. Hosting, contact and rights are shared text in `src/components/PrivacyCommon.astro`. When an app starts to store or send something new, or this site adds a request to another host, update the policy and its date in the same change; a new app gets a policy before it goes live. Don't move these URLs: the apps link to them.
 
 ## Workflow
 
