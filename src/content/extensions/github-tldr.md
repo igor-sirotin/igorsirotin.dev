@@ -20,6 +20,7 @@ icon: ../../assets/extensions/github-tldr/icon.png
 screenshots:
   - src: ../../assets/extensions/github-tldr/screenshot-1.png
     alt: The options page with the API key, model, base URL and summary cache.
+worksWith: [GitHub, OpenAI]
 privacyUpdated: 2026-12-10
 order: 3
 ---

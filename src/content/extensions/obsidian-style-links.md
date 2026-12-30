@@ -16,6 +16,7 @@ permissions:
   - name: New notes
     reason: Creates an empty note only when you follow a link to a missing one and confirm.
 icon: ../../assets/extensions/obsidian-style-links/icon.png
+worksWith: [Obsidian, Microsoft]
 privacyUpdated: 2026-12-07
 order: 0
 ---

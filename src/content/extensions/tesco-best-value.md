@@ -12,14 +12,15 @@ permissions:
   - name: storage
     reason: Keeps your settings.
   - name: www.tesco.com
-    reason: On the shop and groceries pages only, reads product names, prices and offers and adds the badges and the panel.
+    reason: On the shop and groceries pages, reads product names, prices and offers and adds the badges and the panel. On the homepage it only waits for a search, which opens there without a page load.
 icon: ../../assets/extensions/tesco-best-value/icon.png
 screenshots:
   - src: ../../assets/extensions/tesco-best-value/screenshot-1.png
     alt: A dishwasher tablet listing with a price per tablet on every product and the cheapest one marked best value.
   - src: ../../assets/extensions/tesco-best-value/screenshot-2.png
     alt: The toolbar popup with the comparison, offer and sorting settings.
-privacyUpdated: 2026-12-21
+worksWith: [Tesco]
+privacyUpdated: 2026-12-30
 order: 4
 ---
 
@@ -33,7 +34,7 @@ Removing the extension deletes them.
 
 ## What it reads
 
-On tesco.com pages under `/shop/` and `/groceries/`, the extension reads product names, prices, unit prices and offers locally, to work out the comparison. None of this is stored or sent anywhere. If you turn on logging, the same details are printed to your browser's console. It does not load on the sign-in, account and checkout pages, and does nothing on the basket and orders pages. It skips the basket shown next to a listing.
+On tesco.com pages under `/shop/` and `/groceries/`, the extension reads product names, prices, unit prices and offers locally, to work out the comparison. None of this is stored or sent anywhere. It also loads on the homepage, where it only waits, because a search from there opens the results without loading a new page. If you turn on logging, the same details are printed to your browser's console. It does not load on the sign-in, account and checkout pages, and does nothing on the basket and orders pages. It skips the basket shown next to a listing.
 
 ## Limited use
 

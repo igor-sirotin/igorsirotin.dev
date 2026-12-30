@@ -11,9 +11,10 @@ export async function getStaticPaths() {
 }
 
 const { ext } = Astro.props as { ext: Extension };
-const { title, description, repo, platform, chromeId, marketplaceId, features, permissions, icon, screenshots } =
+const { title, description, repo, platform, chromeId, marketplaceId, features, permissions, icon, screenshots, worksWith } =
   ext.data;
 const isVsCode = platform === "vscode";
+const owners = new Intl.ListFormat("en", { type: "disjunction" }).format(worksWith);
 ---
 
 <BaseLayout title={title} description={description}>
@@ -104,6 +105,11 @@ const isVsCode = platform === "vscode";
         <li><a href={`${repo}/issues`}>Report a problem</a></li>
         <li><a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></li>
       </ul>
+      {owners && (
+        <p class="muted">
+          An independent project, not affiliated with or endorsed by {owners}. Product names belong to their owners.
+        </p>
+      )}
     </section>
   </article>
 </BaseLayout>

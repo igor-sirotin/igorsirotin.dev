@@ -19,6 +19,7 @@ icon: ../../assets/extensions/github-permalink-snippets/icon.png
 screenshots:
   - src: ../../assets/extensions/github-permalink-snippets/screenshot-1.png
     alt: The Markdown preview in VS Code with GitHub permalinks rendered as code snippets.
+worksWith: [GitHub, Microsoft]
 privacyUpdated: 2026-12-07
 order: 1
 ---
