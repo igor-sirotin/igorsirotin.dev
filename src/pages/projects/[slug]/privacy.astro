@@ -1,53 +1,40 @@
 ---
 import { render } from "astro:content";
-import PrivacyCommon from "../../../components/PrivacyCommon.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { isoDate } from "../../../lib/posts";
 import { getExtensions, type Extension } from "../../../lib/extensions";
-import { getAppsWithPolicy, type WebApp } from "../../../lib/projects";
 import { SITE } from "../../../site";
 
 export async function getStaticPaths() {
-  const entries = [...(await getExtensions()), ...(await getAppsWithPolicy())];
-  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  const extensions = await getExtensions();
+  return extensions.map((ext) => ({ params: { slug: ext.id }, props: { ext } }));
 }
 
-const { entry } = Astro.props as { entry: Extension | WebApp };
-const { Content } = await render(entry);
-const name = entry.data.title;
-const updated = entry.data.privacyUpdated;
-// Web apps have no page of their own here, so the back link opens the app.
-const back = entry.collection === "projects" ? entry.data.url : `/projects/${entry.id}/`;
+const { ext } = Astro.props as { ext: Extension };
+const { Content } = await render(ext);
+const title = `${ext.data.title}: privacy policy`;
 ---
 
-<BaseLayout title={`${name}: privacy policy`} description={`How ${name} handles your data.`}>
-  <a href={back} class="back">← {name}</a>
+<BaseLayout title={title} description={`How ${ext.data.title} handles your data.`}>
+  <a href={`/projects/${ext.id}/`} class="back">← {ext.data.title}</a>
   <article class="policy">
     <header>
       <h1 class="title">Privacy policy</h1>
       <p class="meta">
-        <span>{name}</span>
+        <span>{ext.data.title}</span>
         <span>·</span>
-        <span>Updated <time datetime={updated.toISOString()}>{isoDate(updated)}</time></span>
+        <span>Updated <time datetime={ext.data.privacyUpdated.toISOString()}>{isoDate(ext.data.privacyUpdated)}</time></span>
       </p>
     </header>
     <hr />
     <div class="prose">
       <Content />
-      {
-        entry.collection === "projects" ? (
-          <PrivacyCommon />
-        ) : (
-          <>
-            <h2>Changes and contact</h2>
-            <p>
-              Changes to this policy are published on this page and in the extension's{" "}
-              <a href={`${entry.data.repo}/commits`}>source history</a>. Questions go to{" "}
-              <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.
-            </p>
-          </>
-        )
-      }
+      <h2>Changes and contact</h2>
+      <p>
+        Changes to this policy are published on this page and in the extension's{" "}
+        <a href={`${ext.data.repo}/commits`}>source history</a>. Questions go to{" "}
+        <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.
+      </p>
     </div>
   </article>
 </BaseLayout>

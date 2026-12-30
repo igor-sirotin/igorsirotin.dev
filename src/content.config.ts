@@ -16,8 +16,7 @@ const blog = defineCollection({
   }),
 });
 
-// Projects: src/content/projects/<slug>.md. For my web apps the Markdown body is the app's privacy
-// policy (/projects/<slug>/privacy/, linked from the app's footer); other projects have no body.
+// Projects: src/content/projects/<slug>.md (frontmatter only; body optional).
 const projects = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/projects" }),
   schema: ({ image }) =>
@@ -35,8 +34,6 @@ const projects = defineCollection({
       icon: image().optional(),
       // Without an icon: the kind glyph for the dashed placeholder tile (design system ProjectRow).
       placeholder: z.enum(["terminal", "window", "globe"]).optional(),
-      // Web apps with a privacy policy: date of the last change to its text. Goes with a body.
-      privacyUpdated: z.coerce.date().optional(),
     }),
 });
 
