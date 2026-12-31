@@ -1,6 +1,6 @@
 ---
 title: Rent or buy
-description: UK calculator that compares buying a home and selling it after a few years with renting and keeping the money in savings.
+description: "Should you rent or buy in the UK? See which leaves you with more money: renting and keeping your deposit in savings, or buying a home and selling it a few years later."
 group: Web apps
 url: https://rent-or-buy.igorsirotin.dev/
 icon: ../../assets/projects/rent-or-buy/icon.svg
