@@ -108,7 +108,7 @@ Extension frontmatter (`src/content/extensions/<slug>.md`): `title`, `descriptio
 
 Voice: first person, concrete, short, no marketing verbs, no exclamation marks, no emoji.
 
-`/privacy/` is this site's own policy and links to all the others. Each web app has its own at `/privacy/` on its subdomain, in the app's repo; a new app gets one before it goes live and is added to the list in `src/pages/privacy.astro`. When this site adds a request to another host or starts to store something, update the page and its date in the same change.
+`/privacy/` is this site's own policy. Keep policies to a few plain sentences: what is stored, what is sent, who to ask. Each web app has its own at `/privacy/` on its subdomain, in the app's repo; a new app gets one before it goes live. When this site adds a request to another host or starts to store something, update the page and its date in the same change.
 
 ## Workflow
 
