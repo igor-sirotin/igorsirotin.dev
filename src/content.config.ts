@@ -67,6 +67,8 @@ const extensions = defineCollection({
       // Chrome: every permission and host the manifest asks for, with the reason.
       // VS Code: what it reads, writes or signs in to, with the reason.
       permissions: z.array(z.object({ name: z.string(), reason: z.string() })).default([]),
+      // Companies whose product the extension works with, for the "not affiliated" line.
+      worksWith: z.array(z.string()).default([]),
       // Date of the last change to the privacy policy text.
       privacyUpdated: z.coerce.date(),
       // Square icon, from the extension repo (icons/icon128.png or images/icon.png).

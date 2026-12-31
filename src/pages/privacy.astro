@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { isoDate } from "../lib/posts";
+import { SITE } from "../site";
+
+// Bump on every change to the text below.
+const updated = new Date("2026-12-31");
+---
+
+<BaseLayout title="Privacy" description="What this site does with your data.">
+  <article class="policy">
+    <header>
+      <h1 class="title">Privacy</h1>
+      <p class="meta">Updated <time datetime={isoDate(updated)}>{isoDate(updated)}</time></p>
+    </header>
+    <hr />
+    <div class="prose">
+      <p>
+        This site has no analytics, ads, accounts or cookies, and it stores nothing in your browser. My web apps and
+        extensions have their own policies, linked from their pages.
+      </p>
+      <p>
+        Hosting is on GitHub Pages, which logs visitors' IP addresses for security. Questions:{" "}
+        <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .policy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+    max-width: var(--measure);
+  }
+  .title {
+    font-family: var(--font-display);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .meta {
+    margin-top: var(--space-6);
+    font: var(--type-mono);
+    color: var(--text-tertiary);
+  }
+</style>

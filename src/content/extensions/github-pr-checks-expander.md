@@ -14,6 +14,7 @@ icon: ../../assets/extensions/github-pr-checks-expander/icon.png
 screenshots:
   - src: ../../assets/extensions/github-pr-checks-expander/screenshot-1.png
     alt: The merge box with every check listed and no inner scrollbar.
+worksWith: [GitHub]
 privacyUpdated: 2026-12-06
 order: 1
 ---

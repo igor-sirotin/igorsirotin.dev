@@ -18,6 +18,7 @@ screenshots:
     alt: Google Translate with English typed in and the target switched to Russian.
   - src: ../../assets/extensions/gt-flip/screenshot-2.png
     alt: The toolbar popup where the two languages are picked.
+worksWith: [Google]
 privacyUpdated: 2026-12-10
 order: 2
 ---

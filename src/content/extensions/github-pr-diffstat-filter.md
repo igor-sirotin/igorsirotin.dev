@@ -18,6 +18,7 @@ screenshots:
     alt: Pull request diffstats with lockfiles left out and a count of files left to review, in light and dark themes.
   - src: ../../assets/extensions/github-pr-diffstat-filter/screenshot-2.png
     alt: The options page with file patterns and read-only tokens per organization.
+worksWith: [GitHub]
 privacyUpdated: 2026-12-06
 order: 0
 ---

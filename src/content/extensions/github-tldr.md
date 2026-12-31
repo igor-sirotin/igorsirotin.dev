@@ -1,5 +1,5 @@
 ---
-title: GitHub TLDR
+title: TLDR for GitHub
 description: Summarizes GitHub comments, READMEs and Markdown files in three bullets, with your own OpenAI API key.
 repo: https://github.com/igor-sirotin/github-tldr
 features:
@@ -20,11 +20,12 @@ icon: ../../assets/extensions/github-tldr/icon.png
 screenshots:
   - src: ../../assets/extensions/github-tldr/screenshot-1.png
     alt: The options page with the API key, model, base URL and summary cache.
-privacyUpdated: 2026-12-10
+worksWith: [GitHub, OpenAI]
+privacyUpdated: 2026-12-30
 order: 3
 ---
 
-GitHub TLDR does not collect, sell or share any data with me. It has no analytics, no tracking and no server of its own. To summarize, it sends text to OpenAI, or to the OpenAI-compatible API you configure, with your own API key, and only when you ask it to.
+TLDR for GitHub does not collect, sell or share any data with me. It has no analytics, no tracking and no server of its own. To summarize, it sends text to OpenAI, or to the OpenAI-compatible API you configure, with your own API key, and only when you ask it to.
 
 ## What it stores
 
